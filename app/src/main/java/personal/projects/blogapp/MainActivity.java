@@ -21,6 +21,10 @@ public class MainActivity extends AppCompatActivity {
 
     private BlogPreferences preferences;
 
+    private Button toDetailActivityButton;
+
+    private Button toSetupActivityButton;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -35,7 +39,24 @@ public class MainActivity extends AppCompatActivity {
         logoutButton = findViewById(R.id.logoutButton);
         progressBar = findViewById(R.id.progressBarMain);
         preferences = new BlogPreferences(this);
+        toDetailActivityButton = findViewById(R.id.toDetailsActivityButton);
+        toSetupActivityButton = findViewById(R.id.toSetupActivityButton);
 
+        toDetailActivityButton.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                MainActivity.this.startDetailScreen();
+            }
+        });
+
+        toSetupActivityButton.setOnClickListener(new View.OnClickListener () {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, SetupActivity.class);
+                startActivity(intent);
+                finish();
+            }
+        });
 
         logoutButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -62,5 +83,11 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
         finish();
 
+    }
+
+    private void startDetailScreen() {
+        Intent intent = new Intent(this, DetailsActivity.class);
+        startActivity(intent);
+        finish();
     }
 }

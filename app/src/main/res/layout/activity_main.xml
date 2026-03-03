@@ -47,4 +47,24 @@
         android:visibility="invisible"
         tools:ignore="MissingConstraints" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/toDetailsActivityButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="View blog"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        app:layout_constraintTop_toBottomOf="@id/logoutButton"
+        />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/toSetupActivityButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Setup account"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        app:layout_constraintTop_toBottomOf="@id/toDetailsActivityButton"
+        />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
